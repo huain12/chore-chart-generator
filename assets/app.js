@@ -98,7 +98,8 @@ function save(){try{var d={};["childName","weekLabel","chores","reward","goal","
 function load(){try{var d=JSON.parse(localStorage.getItem("chorestar_v1")||"null");if(!d)return;["childName","weekLabel","chores","reward","goal","markStyle","themeSel"].forEach(function(id){if(d[id]!==undefined)$(id).value=d[id];});if(d.days)document.querySelectorAll(".day-check").forEach(function(c){c.checked=d.days.indexOf(c.value)>-1;});}catch(e){}}
 /* ad gate */
 var pendingDownload=null;
-function openGate(kind){pendingDownload=kind;$("gateModal").classList.add("open");$("gateStep2").disabled=true;$("gateStep2").textContent="Step 2: Download "+kind.toUpperCase();}
+function loadGateAd(){var el=document.getElementById('gateAdSlot');if(!el)return;el.innerHTML='<div class="ad-label">Advertisement</div>';window.atOptions={key:'be7ffe4332e1e87ba5976d1004d75a06',format:'iframe',height:250,width:300,params:{}};var s=document.createElement('script');s.src='https://www.highperformanceformat.com/be7ffe4332e1e87ba5976d1004d75a06/invoke.js';el.appendChild(s);}
+function openGate(kind){loadGateAd();pendingDownload=kind;$("gateModal").classList.add("open");$("gateStep2").disabled=true;$("gateStep2").textContent="Step 2: Download "+kind.toUpperCase();}
 function closeGate(){$("gateModal").classList.remove("open");pendingDownload=null;}
 function doDownload(){
  var cv=$("chart");var name=($("childName").value||"chore").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-")||"chore";
